@@ -1,0 +1,56 @@
+name: Sync from GitCode
+
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: famwell-gitcode-mirror
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'ZY-GH27/FamWell' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fast-forward the public branches
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          git init --bare --quiet "$RUNNER_TEMP/famwell-mirror.git"
+          cd "$RUNNER_TEMP/famwell-mirror.git"
+          source_url=https://gitcode.com/ZY6688/FamWell.git
+          mirror_url=https://github.com/ZY-GH27/FamWell.git
+
+          git fetch --no-tags "$source_url" \
+            refs/heads/main:refs/gitcode/main refs/heads/develop:refs/gitcode/develop
+          git fetch --no-tags "$mirror_url" \
+            refs/heads/main:refs/github/main refs/heads/develop:refs/github/develop
+
+          for branch in main develop; do
+            current="refs/github/$branch"
+            incoming="refs/gitcode/$branch"
+            if ! git merge-base --is-ancestor "$current" "$incoming"; then
+              echo "::error::GitHub $branch has diverged from GitCode. Resolve the history before retrying."
+              exit 1
+            fi
+            if ! git diff --quiet "$current" "$incoming" -- .github/workflows; then
+              echo "::error::GitCode $branch changes GitHub Actions workflows. Review and release those files explicitly."
+              exit 1
+            fi
+          done
+
+          basic_auth=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)
+          echo "::add-mask::$basic_auth"
+          GIT_CONFIG_COUNT=1 \
+          GIT_CONFIG_KEY_0=http.https://github.com/.extraheader \
+          GIT_CONFIG_VALUE_0="Authorization: Basic $basic_auth" \
+            git push --atomic "$mirror_url" \
+              refs/gitcode/main:refs/heads/main refs/gitcode/develop:refs/heads/develop
