@@ -5,8 +5,8 @@
 ## 仓库入口
 
 - [GitCode 主仓库](https://gitcode.com/ZY6688/FamWell)：提交 Issue 和 Pull Request。
-- [GitHub 镜像](https://github.com/ZY-GH27/FamWell)：查看代码，请勿在镜像上单独提交改动。自动镜像尚待配置。
-- `main` 只放发布基线；`develop` 用于联调；开发走 `feature/backend-*` 或 `feature/frontend-*`，自测后向 `develop` 提 PR。不要允许自动化直接修改 `main`。
+- [GitHub 镜像](https://github.com/ZY-GH27/FamWell)：查看代码，请勿在镜像上单独提交改动。GitHub Actions 每半小时从 GitCode 同步 `main` 和 `develop`，也支持手动运行。
+- `main` 只放发布基线；`develop` 用于联调；开发走 `feature/backend-*` 或 `feature/frontend-*`，自测后向 `develop` 提 PR。自动化改动通过功能分支和人工评审合入。
 
 ## 开发与验证
 
