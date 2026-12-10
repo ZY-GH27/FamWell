@@ -326,3 +326,82 @@ test('D-03-03：SSE 心跳 EOF 后查询原任务并恢复 OCR 确认入口', as
   })
   expect(failures).toEqual([])
 })
+
+
+test('D-07-09 双栏 OCR 30004 返回候选行，修正后重新提交', async ({ page, request }, testInfo) => {
+  test.setTimeout(240_000)
+  const failures = collectRuntimeFailures(page)
+  await resetDemo(request)
+  await loginPage(page, 'zhangjianguo')
+  const task = await selectAndUpload(page, 'two_column.pdf')
+  await page.getByRole('link', { name: /核对 OCR 结果/ }).click({ timeout: 90_000 })
+  await expect(page).toHaveURL(new RegExp(`/reports/${task.report_id}/confirm`))
+  const reportDate = page.getByLabel('报告日期', { exact: true })
+  if (!(await reportDate.inputValue())) {
+    await reportDate.fill('2026-01-15')
+    await reportDate.press('Enter')
+  }
+  const rows = page.locator('[data-testid^="ocr-field-"]')
+  await expect(rows).toHaveCount(8, { timeout: 90_000 })
+  await page.getByRole('textbox', { name: '单位 HDL-C', exact: true }).fill('mmol/L')
+  for (const row of await rows.all()) {
+    await row.getByRole('button', { name: /^确认 / }).click()
+  }
+
+  const confirmPath = `/api/v1/reports/${task.report_id}/confirm`
+  const rejectedResponse = page.waitForResponse((response) =>
+    response.request().method() === 'POST' && new URL(response.url()).pathname === confirmPath,
+  )
+  await page.getByRole('button', { name: /提交确认结果/ }).click()
+  await page.getByRole('button', { name: /确认并提交/ }).click()
+  const rejected = await rejectedResponse
+  expect(rejected.status()).toBe(422)
+  const rejectedBody = await rejected.json()
+  expect(rejectedBody.code).toBe(30004)
+  expect(rejectedBody._mock).toBeUndefined()
+
+  const alert = page.locator('.ocr-submit-error')
+  await expect(alert).toContainText('提交未通过，请返回核对标记行')
+  await expect(alert).toContainText('后端未提供具体字段明细')
+  await expect(alert).toContainText('UA')
+  await expect(alert).toContainText('LDL-C')
+  await expect(alert).not.toContainText('HDL-C')
+  await expect(alert).toContainText(rejectedBody.request_id)
+  for (const rawName of ['UA', 'LDL-C']) {
+    const row = page.locator('tr', { has: page.getByText(`原文：${rawName}`, { exact: true }) })
+    await expect(row).toHaveClass(/ocr-row--submit-review/)
+    await expect(row.getByText(/提交未通过，请按原件重点核对本行/)).toBeVisible()
+  }
+  await page.screenshot({ path: testInfo.outputPath('D-07-09-review-rows.png'), fullPage: true })
+
+  await page.getByRole('textbox', { name: '单位 UA', exact: true }).fill('μmol/L')
+  await page.getByRole('button', { name: '确认 UA', exact: true }).click()
+  await page.getByRole('textbox', { name: '单位 LDL-C', exact: true }).fill('mmol/L')
+  await page.getByRole('button', { name: '确认 LDL-C', exact: true }).click()
+  await expect(page.locator('.ocr-row--submit-review')).toHaveCount(0)
+
+  const acceptedResponse = page.waitForResponse((response) =>
+    response.request().method() === 'POST' && new URL(response.url()).pathname === confirmPath,
+  )
+  await page.getByRole('button', { name: /提交确认结果/ }).click()
+  await page.getByRole('button', { name: /确认并提交/ }).click()
+  const accepted = await acceptedResponse
+  expect(accepted.status()).toBe(200)
+  expect((await accepted.json()).code).toBe(0)
+  await expect(page).toHaveURL(new RegExp(`/reports/${task.report_id}/interpretation`))
+  await testInfo.attach('D-07-09-real-result.json', {
+    body: JSON.stringify({
+      report_id: task.report_id,
+      rejected: { status: rejected.status(), code: rejectedBody.code, request_id: rejectedBody.request_id },
+      accepted: { status: accepted.status(), code: 0 },
+      review_rows: ['UA', 'LDL-C'],
+      corrected_units: { UA: 'μmol/L', 'LDL-C': 'mmol/L' },
+      msw: false,
+    }, null, 2),
+    contentType: 'application/json',
+  })
+  // 浏览器会为服务端按契约拒绝的 422 打一条资源日志；只允许这一条，其他异常仍失败。
+  const expectedValidationLog = 'console: Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)'
+  expect(failures.filter((item) => item === expectedValidationLog)).toHaveLength(1)
+  expect(failures.filter((item) => item !== expectedValidationLog)).toEqual([])
+})

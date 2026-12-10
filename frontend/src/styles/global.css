@@ -3843,6 +3843,35 @@ button:disabled {
   box-shadow: inset 3px 0 0 var(--fw-teal-600);
 }
 
+.ocr-table tr.ocr-row--submit-review td {
+  background: var(--fw-emergency-bg);
+}
+
+.ocr-table tr.ocr-row--submit-review td:first-child {
+  box-shadow: inset 3px 0 0 var(--fw-emergency);
+}
+
+.ocr-submit-review {
+  display: block;
+  margin-top: 8px;
+  color: var(--fw-emergency);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.6;
+}
+
+.ocr-submit-error {
+  margin-bottom: 16px;
+}
+
+.ocr-submit-error p {
+  margin: 0 0 6px;
+}
+
+.ocr-submit-error p:last-child {
+  margin-bottom: 0;
+}
+
 .ocr-table .ant-input,
 .ocr-table .ant-input-number {
   width: 100%;

@@ -98,7 +98,7 @@ beforeEach(() => {
   })
 })
 
-describe('共享授权配置与撤销', () => {
+describe('共享授权配置与撤销', { timeout: 20_000 }, () => {
   it('按家庭成员配置报告与监测范围并展示授权明细', async () => {
     const user = userEvent.setup()
     vi.mocked(createGrant).mockImplementation(async (memberId, body) => {

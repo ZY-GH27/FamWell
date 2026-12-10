@@ -1,9 +1,10 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { App as AntdApp } from 'antd'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { BusinessError } from '../../src/api/client'
 import { confirmReport, getReport, getReportPreview } from '../../src/api/report'
 import { OcrConfirmationPage } from '../../src/features/reports/OcrConfirmationPage'
 import { OcrFieldTable } from '../../src/features/reports/OcrFieldTable'
@@ -155,4 +156,67 @@ describe('OCR 逐项确认', () => {
     expect(screen.getByText('原文位置未知')).toBeVisible()
     expect(screen.getByRole('button', { name: /定位原文/ })).toBeDisabled()
   })
+
+  it('30004 返回可操作的候选行，修正后解除标记并允许重新提交', async () => {
+    const user = userEvent.setup()
+    const ua: components['schemas']['ReportField'] = {
+      ...field,
+      field_id: '00000000-0000-4000-8000-000000000414',
+      name: '尿酸', raw_name: 'UA', value: 360, unit: 'mg/dL', review_reasons: ['unit_mismatch'],
+    }
+    const ldl: components['schemas']['ReportField'] = {
+      ...field,
+      field_id: '00000000-0000-4000-8000-000000000415',
+      name: '低密度脂蛋白胆固醇', raw_name: 'LDL-C', value: 3.2, unit: 'mmolL', review_reasons: ['unit_mismatch'],
+    }
+    vi.mocked(getReport).mockResolvedValue({ ...report, fields: [field, ua, ldl] })
+    vi.mocked(confirmReport)
+      .mockRejectedValueOnce(new BusinessError(
+        30004,
+        '确认项目有遗漏、重复或指标值无效',
+        '00000000-0000-4000-8000-000000000416',
+        {},
+        422,
+      ))
+      .mockResolvedValue({ ...report, status: 'processing', confirmed: true })
+    renderPage()
+
+    const correctedUnit = await screen.findByRole('textbox', { name: '单位 FPG' })
+    await user.clear(correctedUnit)
+    await user.type(correctedUnit, 'mmol/L')
+    for (const rawName of ['FPG', 'UA', 'LDL-C']) {
+      await user.click(screen.getByRole('button', { name: `确认 ${rawName}` }))
+    }
+    await user.click(screen.getByRole('button', { name: /提交确认结果/ }))
+    await user.click(screen.getByRole('button', { name: /确认并提交/ }))
+
+    const alertTitle = await screen.findByText('提交未通过，请返回核对标记行')
+    const alert = alertTitle.closest('.ant-alert')
+    expect(alert).toHaveTextContent('UA')
+    expect(alert).toHaveTextContent('LDL-C')
+    expect(alert).not.toHaveTextContent('FPG')
+    expect(alert).toHaveTextContent('后端未提供具体字段明细')
+    expect(alert).toHaveTextContent('00000000-0000-4000-8000-000000000416')
+    expect(screen.getByTestId(`ocr-field-${ua.field_id}`)).toHaveClass('ocr-row--submit-review')
+    expect(screen.getByTestId(`ocr-field-${ldl.field_id}`)).toHaveClass('ocr-row--submit-review')
+    expect(screen.getByTestId(`ocr-field-${field.field_id}`)).not.toHaveClass('ocr-row--submit-review')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+
+    for (const rawName of ['UA', 'LDL-C']) {
+      const unit = screen.getByRole('textbox', { name: `单位 ${rawName}` })
+      await user.clear(unit)
+      await user.type(unit, 'mmol/L')
+      await user.click(screen.getByRole('button', { name: `确认 ${rawName}` }))
+    }
+    expect(screen.queryAllByText(/提交未通过，请按原件重点核对本行/)).toHaveLength(0)
+    await user.click(screen.getByRole('button', { name: /提交确认结果/ }))
+    await user.click(screen.getByRole('button', { name: /确认并提交/ }))
+    await waitFor(() => expect(confirmReport).toHaveBeenCalledTimes(2))
+    expect(confirmReport).toHaveBeenLastCalledWith(reportId, expect.objectContaining({
+      fields: expect.arrayContaining([
+        expect.objectContaining({ field_id: ua.field_id, unit: 'mmol/L', exclude: false }),
+        expect.objectContaining({ field_id: ldl.field_id, unit: 'mmol/L', exclude: false }),
+      ]),
+    }))
+  }, 30_000)
 })

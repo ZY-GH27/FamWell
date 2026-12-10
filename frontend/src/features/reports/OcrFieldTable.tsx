@@ -28,6 +28,8 @@ interface OcrFieldTableProps {
   fields: OcrFieldDraft[]
   activeFieldId?: string | null
   readOnly?: boolean
+  /** 30004 后按既有质量提示优先核对，不代表后端返回了具体错误字段。 */
+  submissionReviewIds?: string[]
   onChange?: (id: string, patch: Partial<OcrFieldDraft>) => void
   onLocate?: (field: OcrFieldDraft) => void
 }
@@ -36,10 +38,12 @@ export function OcrFieldTable({
   fields,
   activeFieldId,
   readOnly = false,
+  submissionReviewIds = [],
   onChange,
   onLocate,
 }: OcrFieldTableProps) {
   const update = (id: string, patch: Partial<OcrFieldDraft>) => onChange?.(id, patch)
+  const submissionReviewSet = new Set(submissionReviewIds)
   return (
     <div className="ocr-table-wrap" tabIndex={0} role="region" aria-label="OCR 结构化指标确认表，可横向滚动">
       <table className="ocr-table">
@@ -58,10 +62,12 @@ export function OcrFieldTable({
           {fields.map((field) => {
             const unitChanged = field.original.unit && field.unit !== field.original.unit
             const valid = field.exclude || (field.name.trim() && field.value !== null && Boolean(field.unit?.trim()))
+            const submissionReview = submissionReviewSet.has(field.field_id)
             return (
               <tr
                 key={field.field_id}
-                className={`${field.needs_review ? 'ocr-row--review' : ''}${activeFieldId === field.field_id ? ' ocr-row--active' : ''}`}
+                id={`ocr-row-${field.field_id}`}
+                className={`${field.needs_review ? 'ocr-row--review' : ''}${activeFieldId === field.field_id ? ' ocr-row--active' : ''}${submissionReview ? ' ocr-row--submit-review' : ''}`}
                 data-testid={`ocr-field-${field.field_id}`}
               >
                 <td>
@@ -79,6 +85,9 @@ export function OcrFieldTable({
                       <Tooltip title={field.review_reasons.map((reason) => reviewReasonLabels[reason]).join('；')}>
                         <span className="ocr-review-label"><WarningOutlined />请核对</span>
                       </Tooltip>
+                    ) : null}
+                    {submissionReview && !readOnly ? (
+                      <small className="ocr-submit-review">提交未通过，请按原件重点核对本行；可修正或明确排除。</small>
                     ) : null}
                   </div>
                 </td>

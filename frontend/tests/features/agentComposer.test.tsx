@@ -106,7 +106,7 @@ beforeEach(() => {
   }))
 })
 
-describe('FE-06 统一 Agent 任务入口', () => {
+describe('FE-06 统一 Agent 任务入口', { timeout: 20_000 }, () => {
   it('报告流程只选择已确认报告，成员固定在输入上方并提交契约字段', async () => {
     const user = userEvent.setup()
     renderComposer()

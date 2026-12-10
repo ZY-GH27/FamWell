@@ -4,6 +4,7 @@ import { Alert, App as AntdApp, Button, DatePicker, Modal } from 'antd'
 import dayjs from 'dayjs'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import { BusinessError } from '@/api/client'
 import { confirmReport, getReport } from '@/api/report'
 import { EmptyState } from '@/components/EmptyState'
 import { ErrorState } from '@/components/ErrorState'
@@ -18,6 +19,7 @@ import {
   buildReportCorrections,
   countModifiedFields,
   createOcrDrafts,
+  getConfirmationReviewFieldIds,
   type OcrFieldDraft,
 } from './ocrFieldUtils'
 import { ReportPageHeader } from './ReportPageHeader'
@@ -37,6 +39,7 @@ export function OcrConfirmationPage() {
   const [activeFieldId, setActiveFieldId] = useState<string | null>(null)
   const [page, setPage] = useState(1)
   const [reviewOpen, setReviewOpen] = useState(false)
+  const [submissionReviewFieldIds, setSubmissionReviewFieldIds] = useState<string[]>([])
   const reportQuery = useQuery({
     queryKey: ['report', 'detail', memberId, reportId],
     queryFn: () => getReport(reportId!),
@@ -46,12 +49,25 @@ export function OcrConfirmationPage() {
   })
   const report = reportQuery.data
 
+  function focusField(fieldId: string) {
+    const field = fields.find((item) => item.field_id === fieldId)
+    if (!field) return
+    setActiveFieldId(fieldId)
+    setPage(field.source_position?.page ?? field.page ?? 1)
+    window.setTimeout(() => {
+      const row = document.getElementById(`ocr-row-${fieldId}`)
+      row?.scrollIntoView?.({ block: 'center', behavior: 'smooth' })
+      row?.querySelector<HTMLElement>('input:not([disabled]), button:not([disabled])')?.focus()
+    }, 0)
+  }
+
   useEffect(() => {
     if (!report) return
     setFields(createOcrDrafts(report.fields))
     setReportDate(report.report_date)
     setActiveFieldId(report.fields[0]?.field_id ?? null)
     setPage(report.fields[0]?.source_position?.page ?? report.fields[0]?.page ?? 1)
+    setSubmissionReviewFieldIds([])
   }, [report])
 
   const confirmMutation = useMutation({
@@ -59,6 +75,14 @@ export function OcrConfirmationPage() {
       report_date: reportDate!,
       fields: buildReportCorrections(fields),
     }),
+    onMutate: () => setSubmissionReviewFieldIds([]),
+    onError: (error) => {
+      if (!(error instanceof BusinessError) || error.code !== 30004) return
+      const reviewIds = getConfirmationReviewFieldIds(fields)
+      setSubmissionReviewFieldIds(reviewIds)
+      setReviewOpen(false)
+      if (reviewIds[0]) focusField(reviewIds[0])
+    },
     onSuccess: async () => {
       setReviewOpen(false)
       message.success('指标确认成功，已继续生成报告解读')
@@ -80,6 +104,12 @@ export function OcrConfirmationPage() {
   const canEdit = Boolean(report && report.member_id === memberId && canWriteReports && report.status === 'need_confirmation' && !report.confirmed)
   const allConfirmed = fields.length > 0 && fields.every((field) => field.confirmed)
   const canSubmit = canEdit && allConfirmed && Boolean(reportDate) && !confirmMutation.isPending
+  const confirmationReviewError = confirmMutation.error instanceof BusinessError && confirmMutation.error.code === 30004
+    ? confirmMutation.error
+    : null
+  const submissionReviewNames = fields
+    .filter((field) => submissionReviewFieldIds.includes(field.field_id))
+    .map((field) => field.raw_name)
 
   if (!reportId) {
     return (
@@ -170,15 +200,35 @@ export function OcrConfirmationPage() {
                   <div><h3>结构化指标</h3><p>琥珀色行包含低置信度或其他质量问题；请逐项确认，不推断缺失内容。</p></div>
                   {canEdit ? <span className="ocr-confirm-count">已确认 {confirmedCount} / {fields.length}</span> : null}
                 </div>
+                {confirmationReviewError ? (
+                  <Alert
+                    className="ocr-submit-error"
+                    type="error"
+                    showIcon
+                    message={submissionReviewNames.length ? '提交未通过，请返回核对标记行' : '提交未通过，请逐行返回核对'}
+                    description={(
+                      <div>
+                        <p>服务端返回：{confirmationReviewError.message}（30004）。后端未提供具体字段明细。</p>
+                        {submissionReviewNames.length ? (
+                          <p>已根据尚未消除的 OCR 质量提示优先标记：{submissionReviewNames.join('、')}。此定位来自当前页面，不是后端字段级错误明细。</p>
+                        ) : <p>当前没有可用于定位的既有质量标记，请对照原件逐行复核。</p>}
+                        <p>请按原件修正，或选择“无法辨认，排除此行”，重新确认后再提交。请求 ID：{confirmationReviewError.requestId}</p>
+                      </div>
+                    )}
+                  />
+                ) : null}
                 <OcrFieldTable
                   fields={fields}
                   activeFieldId={activeField?.field_id}
                   readOnly={!canEdit}
-                  onChange={(id, patch) => setFields((current) => current.map((field) => field.field_id === id ? { ...field, ...patch } : field))}
-                  onLocate={(field) => {
-                    setActiveFieldId(field.field_id)
-                    setPage(field.source_position?.page ?? field.page ?? 1)
+                  submissionReviewIds={submissionReviewFieldIds}
+                  onChange={(id, patch) => {
+                    if (['name', 'value', 'unit', 'reference_range', 'exclude'].some((key) => key in patch)) {
+                      setSubmissionReviewFieldIds((current) => current.filter((fieldId) => fieldId !== id))
+                    }
+                    setFields((current) => current.map((field) => field.field_id === id ? { ...field, ...patch } : field))
                   }}
+                  onLocate={(field) => focusField(field.field_id)}
                 />
                 {canEdit ? (
                   <div className="ocr-submit-bar">
@@ -197,7 +247,7 @@ export function OcrConfirmationPage() {
         </>
       ) : null}
 
-      {confirmMutation.error ? <Alert type="error" showIcon message={toErrorViewModel(confirmMutation.error).message} description={toErrorViewModel(confirmMutation.error).requestId} /> : null}
+      {confirmMutation.error && !confirmationReviewError ? <Alert type="error" showIcon message={toErrorViewModel(confirmMutation.error).message} description={toErrorViewModel(confirmMutation.error).requestId} /> : null}
 
       <Modal
         title="提交前最后核对"
@@ -205,6 +255,7 @@ export function OcrConfirmationPage() {
         okText="确认并提交"
         cancelText="返回检查"
         confirmLoading={confirmMutation.isPending}
+        focusTriggerAfterClose={!confirmationReviewError}
         onCancel={() => setReviewOpen(false)}
         onOk={() => confirmMutation.mutate()}
       >
