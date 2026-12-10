@@ -1,5 +1,7 @@
 # 阶段 7 · 性能实测
 
+逐样本数据与构建日志保留在内部验收记录中。本页提供测试口径、公开摘要和复现命令。
+
 2026-12-01 18:05（Asia/Shanghai），Windows 本机 Docker Desktop。流量经过回环 Nginx、真实 FastAPI、PostgreSQL、Redis 和 MinIO。OCR 使用本地 PaddleOCR CPU 与缓存的官方移动模型。总控任务使用本地规则与 Celery。测试运行串行，使用一个本人会话和持久 HTTP 连接，三项只读接口各有两次预热。上传样本的图像相同，PNG 元数据逐次变化，确保走真实上传和 OCR。
 
 | 指标 | 计时范围 | 成功 / 样本 | P50 (ms) | P95 (ms) |
@@ -19,8 +21,6 @@
 python scripts/measure-stage07.py --samples 20 --out docs/acceptance/evidence/STAGE-07/performance.json
 ```
 
-[逐样本数据](../acceptance/evidence/STAGE-07/performance.json) · [生产构建日志](../acceptance/evidence/STAGE-07/build.txt)
-
 ## 在线报告 AgentArts · 2026-12-02
 
 在同一台 Windows 主机的阶段 7 部署重置演示数据后，按单栏 PNG、双栏 PDF、拍照 JPG 串行执行。从发送 `POST /reports/{report_id}/confirm` 到经 Nginx 每 400 ms 轮询看见 `completed`。耗时包含确认写入、Celery 排队、云端调用、结果校验、落库和轮询。三个样本均通过来源、追踪 ID 和关联复查断言。
@@ -34,8 +34,6 @@ python scripts/measure-stage07.py --samples 20 --out docs/acceptance/evidence/ST
 ```powershell
 python scripts/check-stage07-reports.py --agent-mode live --out docs/acceptance/evidence/STAGE-07/reports-live-2026-12-02.json
 ```
-
-[逐样本在线结果](../acceptance/evidence/STAGE-07/reports-live-2026-12-02.json)
 
 ## 生产 Nginx 复测 · 2026-12-08
 
@@ -53,9 +51,7 @@ python scripts/check-stage07-reports.py --agent-mode live --out docs/acceptance/
 
 同日较早在线报告三版式成功轮 P50 为 16531.00 ms，P95 为 19500.00 ms（3/3）。独立失败轮出现 `70001`，不计入该轮成功延迟。合成发布网关探测与完整业务任务耗时分别归档。样本较少，在线结果仅用于本轮验收。
 
-[本地逐样本结果](../acceptance/evidence/STAGE-07/performance-2026-12-08.json) · [在线报告逐样本结果](../acceptance/evidence/STAGE-07/reports-live-2026-12-08.json)
-
-最终修复后的在线报告用相同口径复测 3/3，P50 为 9625.00 ms，P95 为 14141.00 ms。三个样本为 9625.00、8891.00 和 14141.00 ms。[逐样本](../acceptance/evidence/STAGE-07/reports-live-bounded-retry-2026-12-08.json)
+最终修复后的在线报告用相同口径复测 3/3，P50 为 9625.00 ms，P95 为 14141.00 ms。三个样本为 9625.00、8891.00 和 14141.00 ms。
 
 ## 生产候选复测 · 2026-12-10
 
@@ -71,4 +67,4 @@ python scripts/check-stage07-reports.py --agent-mode live --out docs/acceptance/
 | 趋势图接口 | 20 / 20 | 12.41 | 18.35 |
 | 周报 | 20 / 20 | 24.47 | 35.90 |
 
-三版式在线报告另行实测 3/3。单栏、双栏 PDF、拍照 JPG 从确认到完成分别为 31500.00、9266.00、7921.00 ms，小样本 P50 为 9266.00 ms，P95 为 31500.00 ms。[本地逐样本](../acceptance/evidence/STAGE-07/performance-candidate-2026-12-10.json) · [在线逐样本](../acceptance/evidence/STAGE-07/reports-candidate-live-2026-12-10.json)
+三版式在线报告另行实测 3/3。单栏、双栏 PDF、拍照 JPG 从确认到完成分别为 31500.00、9266.00、7921.00 ms，小样本 P50 为 9266.00 ms，P95 为 31500.00 ms。 ·

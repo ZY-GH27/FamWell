@@ -27,4 +27,4 @@ Pop-Location
 
 ## 阶段 6 统一 Agent 任务
 
-运行 Alembic 0006 后启动 Celery worker 和 beat。`ORCHESTRATION_MODE=disabled` 默认显式返回服务不可用，`local` 按规则和公开证据生成可验的解释，`live` 按 AgentArts 配置调用。短期会话严格绑定操作者、成员、工作流与授权版本，24 小时后停止续用。中期任务只持久化必要引用与状态，结束后清除资源引用。长期显示偏好通过本人确认接口维护。任务结果和脱敏 Trace 仍可按权限查询。详见 [平台配置](../agentarts/SETUP_GUIDE.md)。
+运行 Alembic 0006 后启动 Celery worker 和 beat。`ORCHESTRATION_MODE=disabled` 默认显式返回服务不可用，`local` 按规则和公开证据生成可验的解释，`live` 按 AgentArts 配置调用。短期会话严格绑定操作者、成员、工作流与授权版本，24 小时后停止续用。中期任务只持久化必要引用与状态，结束后清除资源引用。长期显示偏好通过本人确认接口维护。任务结果和脱敏 Trace 仍可按权限查询。详见 [AgentArts 接入入口](../agentarts/README.md)。

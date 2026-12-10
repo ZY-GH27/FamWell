@@ -27,6 +27,7 @@ test-results/
 *.pem
 *.key
 secrets/
+/credentials.csv
 # Private runtime data and logs
 uploads/
 private_data/
@@ -41,6 +42,7 @@ Thumbs.db
 .vscode/
 *.swp
 
+/docs/LOCAL-WORKSPACE.md
 # Internal deployment and validation evidence (not part of the public repository)
 /agentarts/screenshots/
 /agentarts/PLATFORM_NOTES.md

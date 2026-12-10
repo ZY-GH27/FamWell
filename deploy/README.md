@@ -4,7 +4,7 @@
 
 部署前备份 PostgreSQL。开发 Compose 的 `migrate` 升至 `0005`。生产回滚优先恢复升级前备份；已有温度或血氧记录时 `0005` 降级会拒绝执行，避免静默丢失数据。就诊资料包的 JSON 快照和 PDF 位于私有 PostgreSQL，请一同备份。后端镜像安装 CJK 字体供 PDF 嵌入，预览和下载都要求 JWT，不应设置公开缓存。
 
-默认 `MONITOR_AGENT_MODE=local`（确定性规则解释），切 `disabled` 验证明示失败。`live` 配独立 `MONITOR_AGENT_RUNTIME_NAME`、`MONITOR_AGENT_API_KEY` 与 AgentArts HTTPS origin，按 [监测工作流验收](../agentarts/MONITOR_WORKFLOW.md) 验证。`MONITOR_AGENT_TIMEOUT_SECONDS` 默认 58 秒，为浏览器处理超时结果保留时间。复查安排创建站内待办并可通知获授权的照护者，不提供短信、外部设备或到期后台主动推送。
+默认 `MONITOR_AGENT_MODE=local`（确定性规则解释），切 `disabled` 验证明示失败。`live` 配独立 `MONITOR_AGENT_RUNTIME_NAME`、`MONITOR_AGENT_API_KEY` 与 AgentArts HTTPS origin，按 [监测工作流说明](../agentarts/workflows/metric_to_visit_prep.md) 验证。`MONITOR_AGENT_TIMEOUT_SECONDS` 默认 58 秒，为浏览器处理超时结果保留时间。复查安排创建站内待办并可通知获授权的照护者，不提供短信、外部设备或到期后台主动推送。
 
 阶段 1 使用 `docker-compose.dev.yml`。在仓库根目录准备被 Git 忽略的 `deploy/.env`，从 `.env.example` 复制后为 PostgreSQL 和 MinIO 设置本机专用凭据。
 
@@ -27,7 +27,7 @@ FE-01 真实模式默认使用 Vite 端口 `7100`。开发白名单同时保留 
 
 ## 阶段 2 启动与合成数据
 
-在忽略提交的 `deploy/.env` 中添加随机 `JWT_SECRET`，至少 32 字节。需要本地合成账号时设置 `DEMO_ENABLED=true` 和 `DEMO_PASSWORD`，密码见 [演示账号](../docs/DEMO_ACCOUNTS.md)。`SERVE_MOCKS` 默认关闭。环境变量变更后重建后端容器。
+在忽略提交的 `deploy/.env` 中添加随机 `JWT_SECRET`，至少 32 字节。需要本地合成账号时设置 `DEMO_ENABLED=true` 和 `DEMO_PASSWORD`，口令仅在本地配置。`SERVE_MOCKS` 默认关闭。环境变量变更后重建后端容器。
 
 ```powershell
 docker compose --env-file deploy/.env -f deploy/docker-compose.dev.yml up --build -d --wait
@@ -42,7 +42,7 @@ Linux 或 Git Bash 可运行 `bash scripts/reset-demo.sh`。重置替换内置�
 
 开发 Compose 增加 `report-worker` 与 `report-beat`。先迁移数据库到 0003，配置私有桶和共享 `AGENT_TOOLS_TOKEN`，再启用 OCR 服务。使用 `OCR_PROVIDER=huawei_ocr` 时配置服务 endpoint、项目 ID、AK/SK。离线 OCR 配置 `INSTALL_PADDLE=true`、`OCR_PROVIDER=paddle_ocr` 并重新构建 `agent_tools`，可挂载预先下载的 `PP-OCRv5_mobile_det` 和 `PP-OCRv5_mobile_rec` 模型并通过 `PADDLE_OCR_*_DIR` 指向对应目录。见 [工具说明](../agent_tools/README.md)。
 
-`AGENTARTS_MODE=disabled` 时解读失败返回 70001，已确认数据仍可查询和重试。真实 AgentArts 配置见 [工作流说明](../agentarts/REPORT_WORKFLOW.md)。生产环境应只允许内网访问 Redis、数据库和工具 HTTP/MCP，公网流量经 Nginx 到后端。Nginx 允许报告上传批次并透传 SSE。数据库回滚到 0002 会删除阶段 3 明细表和确认记录，备份数据库及对象存储后再执行回滚。
+`AGENTARTS_MODE=disabled` 时解读失败返回 70001，已确认数据仍可查询和重试。报告工作流见[报告到复查](../agentarts/workflows/report_to_followup.md)。生产环境应只允许内网访问 Redis、数据库和工具 HTTP/MCP，公网流量经 Nginx 到后端。Nginx 允许报告上传批次并透传 SSE。数据库回滚到 0002 会删除阶段 3 明细表和确认记录，备份数据库及对象存储后再执行回滚。
 
 ## 阶段 4 用药部署
 
@@ -58,7 +58,7 @@ Linux 或 Git Bash 可运行 `bash scripts/reset-demo.sh`。重置替换内置�
 docker compose --env-file deploy/.env -f deploy/docker-compose.dev.yml up -d --build report-worker
 ```
 
-生产配置未设置模式时默认为 `disabled`。云端联调应显式设置 `ORCHESTRATION_MODE=live`，通过环境变量注入 `AGENTARTS_BASE_URL` 及四个专科的发布运行时和入站 Key。开启平台工具前按 [AgentArts 配置指南](../agentarts/SETUP_GUIDE.md) 验证 MCP 连通性和鉴权。单独的报告解读仍由 `AGENTARTS_MODE` 控制。
+生产配置未设置模式时默认为 `disabled`。云端联调应显式设置 `ORCHESTRATION_MODE=live`，通过环境变量注入 `AGENTARTS_BASE_URL` 及四个专科的发布运行时和入站 Key。开启平台工具前验证 MCP 连通性和鉴权，服务入口见[工具服务说明](../agent_tools/README.md)。单独的报告解读仍由 `AGENTARTS_MODE` 控制。
 
 ## 阶段 7全系统联调
 
