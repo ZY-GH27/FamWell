@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   sync:
-    if: github.repository == 'ZY-GH27/FamWell' && github.ref == 'refs/heads/main'
+    if: github.repository == 'ZY-GH27/FamWell'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -29,28 +29,43 @@ jobs:
           source_url=https://gitcode.com/ZY6688/FamWell.git
           mirror_url=https://github.com/ZY-GH27/FamWell.git
 
-          git fetch --no-tags "$source_url" \
-            refs/heads/main:refs/gitcode/main refs/heads/develop:refs/gitcode/develop
-          git fetch --no-tags "$mirror_url" \
-            refs/heads/main:refs/github/main refs/heads/develop:refs/github/develop
+          git fetch --no-tags "$source_url" 'refs/heads/*:refs/gitcode/*'
+          git fetch --no-tags "$mirror_url" 'refs/heads/*:refs/github/*'
+          git show-ref --verify --quiet refs/gitcode/main
+          git show-ref --verify --quiet refs/github/main
 
-          for branch in main develop; do
+          mapfile -t branches < <(git for-each-ref --format='%(refname:lstrip=2)' refs/gitcode/)
+          refspecs=()
+          skipped=0
+          for branch in "${branches[@]}"; do
             current="refs/github/$branch"
             incoming="refs/gitcode/$branch"
-            if ! git merge-base --is-ancestor "$current" "$incoming"; then
-              echo "::error::GitHub $branch has diverged from GitCode. Resolve the history before retrying."
-              exit 1
+            baseline=refs/github/main
+            if git show-ref --verify --quiet "$current"; then
+              if ! git merge-base --is-ancestor "$current" "$incoming"; then
+                echo "::error::GitHub $branch has diverged from GitCode. Resolve its history before retrying."
+                skipped=1
+                continue
+              fi
+              if [[ $(git rev-parse "$current") == $(git rev-parse "$incoming") ]]; then
+                continue
+              fi
+              baseline="$current"
             fi
-            if ! git diff --quiet "$current" "$incoming" -- .github/workflows; then
+            if ! git diff --quiet "$baseline" "$incoming" -- .github/workflows; then
               echo "::error::GitCode $branch changes GitHub Actions workflows. Review and release those files explicitly."
-              exit 1
+              skipped=1
+              continue
             fi
+            refspecs+=("$incoming:refs/heads/$branch")
           done
 
-          basic_auth=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)
-          echo "::add-mask::$basic_auth"
-          GIT_CONFIG_COUNT=1 \
-          GIT_CONFIG_KEY_0=http.https://github.com/.extraheader \
-          GIT_CONFIG_VALUE_0="Authorization: Basic $basic_auth" \
-            git push --atomic "$mirror_url" \
-              refs/gitcode/main:refs/heads/main refs/gitcode/develop:refs/heads/develop
+          if (( ${#refspecs[@]} > 0 )); then
+            basic_auth=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)
+            echo "::add-mask::$basic_auth"
+            GIT_CONFIG_COUNT=1 \
+            GIT_CONFIG_KEY_0=http.https://github.com/.extraheader \
+            GIT_CONFIG_VALUE_0="Authorization: Basic $basic_auth" \
+              git push --atomic "$mirror_url" "${refspecs[@]}"
+          fi
+          exit "$skipped"
