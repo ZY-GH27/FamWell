@@ -51,6 +51,10 @@ jobs:
                 continue
               fi
               baseline="$current"
+            elif git show-ref --verify --quiet refs/github/develop &&
+              git diff --quiet refs/github/develop "$incoming" -- .github/workflows; then
+              # A feature cut from develop may use the workflow version already mirrored there.
+              baseline=refs/github/develop
             fi
             if ! git diff --quiet "$baseline" "$incoming" -- .github/workflows; then
               echo "::error::GitCode $branch changes GitHub Actions workflows. Review and release those files explicitly."
