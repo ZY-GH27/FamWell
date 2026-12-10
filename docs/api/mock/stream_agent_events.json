@@ -1,0 +1,35 @@
+{
+  "events": [
+    {
+      "event": "progress",
+      "id": "1",
+      "data": {
+        "task_id": "00000000-0000-4000-8000-000000000013",
+        "status": "processing",
+        "progress": 50
+      }
+    },
+    {
+      "event": "completed",
+      "id": "2",
+      "data": {
+        "task_id": "00000000-0000-4000-8000-000000000013",
+        "result": {
+          "summary": "张家合成记录整理完成。",
+          "findings": [],
+          "actions": [
+            "整理复查时希望咨询的问题"
+          ],
+          "uncertainties": [
+            "该示例未关联知识库资料"
+          ],
+          "evidence": [],
+          "risk_level": "info",
+          "need_human_review": false,
+          "trace_id": "00000000-0000-4000-8000-000000000014"
+        }
+      }
+    }
+  ],
+  "_mock": true
+}

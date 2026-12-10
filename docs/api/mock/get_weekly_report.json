@@ -1,0 +1,53 @@
+{
+  "code": 0,
+  "message": "ok",
+  "data": {
+    "member_id": "00000000-0000-4000-8000-000000000002",
+    "week": "2026-11-23",
+    "summary": "张家合成周报",
+    "metrics": [
+      {
+        "member_id": "00000000-0000-4000-8000-000000000002",
+        "type": "heart_rate",
+        "from": "2026-11-26T08:00:00+08:00",
+        "to": "2026-11-27T00:00:00+08:00",
+        "points": [
+          {
+            "measured_at": "2026-11-26T08:00:00+08:00",
+            "value": 72,
+            "unit": "次/分钟",
+            "source": "manual"
+          }
+        ]
+      }
+    ],
+    "follow_ups": [],
+    "risk_level": "info",
+    "need_human_review": false,
+    "statistics": [
+      {
+        "type": "heart_rate",
+        "unit": "次/分",
+        "glucose_context": null,
+        "mean": 72,
+        "highest": 72,
+        "lowest": 72,
+        "abnormal_count": 0,
+        "record_ids": [
+          "00000000-0000-4000-8000-000000000009"
+        ]
+      }
+    ],
+    "reports": [],
+    "todos": [],
+    "unavailable_sections": [],
+    "medication_adherence": {
+      "planned": 0,
+      "taken": 0,
+      "ratio": null,
+      "record_ids": []
+    }
+  },
+  "request_id": "00000000-0000-4000-8000-000000000017",
+  "_mock": true
+}

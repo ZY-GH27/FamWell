@@ -1,0 +1,26 @@
+{
+  "events": [
+    {
+      "event": "progress",
+      "id": "1",
+      "data": {
+        "task_id": "00000000-0000-4000-8000-000000000013",
+        "status": "processing",
+        "progress": 50
+      }
+    },
+    {
+      "event": "failed",
+      "id": "2",
+      "data": {
+        "task_id": "00000000-0000-4000-8000-000000000013",
+        "failure": {
+          "code": 70001,
+          "message": "Agent 服务不可用",
+          "retryable": false
+        }
+      }
+    }
+  ],
+  "_mock": true
+}

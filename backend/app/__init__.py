@@ -1,0 +1,1 @@
+"""FamWell backend application."""

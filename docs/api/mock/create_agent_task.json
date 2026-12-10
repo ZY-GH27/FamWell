@@ -1,0 +1,17 @@
+{
+  "code": 0,
+  "message": "ok",
+  "data": {
+    "task_id": "00000000-0000-4000-8000-000000000013",
+    "member_id": "00000000-0000-4000-8000-000000000002",
+    "workflow": "report_to_followup",
+    "status": "processing",
+    "trace_id": "00000000-0000-4000-8000-000000000014",
+    "result": null,
+    "failure": null,
+    "created_at": "2026-11-26T08:00:00+08:00",
+    "progress": 0
+  },
+  "request_id": "00000000-0000-4000-8000-000000000017",
+  "_mock": true
+}

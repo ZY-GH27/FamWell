@@ -1,0 +1,12 @@
+{
+  "code": 40001,
+  "message": "用药医嘱未完整确认",
+  "details": {
+    "missing_fields": [
+      "dose_value",
+      "unit"
+    ]
+  },
+  "request_id": "00000000-0000-4000-8000-000000000017",
+  "_mock": true
+}

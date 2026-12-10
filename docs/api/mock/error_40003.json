@@ -1,0 +1,34 @@
+{
+  "code": 40003,
+  "message": "请联系医生或药师确认后再使用",
+  "details": {
+    "screening": {
+      "screening_id": "00000000-0000-4000-8000-000000002111",
+      "rule_version": "medication-v1",
+      "risk_level": "urgent",
+      "blocked": true,
+      "need_human_review": true,
+      "items": [
+        {
+          "type": "allergy",
+          "level": "blocked",
+          "message": "已登记过敏成分与所选药品成分一致。",
+          "evidence": {
+            "source_id": "2a3dd075-0e43-5c59-95a0-3dc5d9a91ab4",
+            "title": "NORVASC US prescribing information",
+            "section": "3",
+            "excerpt": "说明书列出多种规格。",
+            "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7367289c-b0b0-466a-83e2-558e2985c29f"
+          },
+          "need_human_review": true
+        }
+      ],
+      "uncertainties": [
+        "初筛仅覆盖已登记药品与规则。"
+      ],
+      "checked_at": "2026-11-29T09:00:00+08:00"
+    }
+  },
+  "request_id": "00000000-0000-4000-8000-000000000017",
+  "_mock": true
+}

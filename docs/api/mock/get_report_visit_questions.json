@@ -1,0 +1,12 @@
+{
+  "code": 0,
+  "message": "ok",
+  "data": {
+    "items": [
+      "复查时需要携带哪些报告？"
+    ],
+    "confirmed": false
+  },
+  "request_id": "00000000-0000-4000-8000-000000000017",
+  "_mock": true
+}

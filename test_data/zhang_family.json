@@ -1,0 +1,34 @@
+{
+  "dataset_id": "famwell.demo.zhang-family",
+  "version": 1,
+  "synthetic": true,
+  "label": "合成演示数据",
+  "family": {
+    "fixture_id": "demo-zhang-family",
+    "name": "张家",
+    "members": [
+      {
+        "fixture_id": "demo-zhang-father",
+        "name": "张建国",
+        "age_years": 62,
+        "family_role": "父亲",
+        "history_labels": ["高血压", "血脂异常"]
+      },
+      {
+        "fixture_id": "demo-zhang-mother",
+        "name": "李秀兰",
+        "age_years": 58,
+        "family_role": "母亲",
+        "history_labels": ["2 型糖尿病"]
+      },
+      {
+        "fixture_id": "demo-zhang-son",
+        "name": "张明",
+        "age_years": 32,
+        "family_role": "儿子",
+        "demo_role": "照护者",
+        "history_labels": []
+      }
+    ]
+  }
+}

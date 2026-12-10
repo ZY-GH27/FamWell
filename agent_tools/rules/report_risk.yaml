@@ -1,0 +1,5 @@
+version: '1.0.0'
+source: 康护家协作规则第3条，产品保守安全触发需求。
+systolic_min_mmhg: 180
+glucose_max_mmol_l: 3.9
+emergency_message: 立即拨打 120 或前往急诊

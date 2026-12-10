@@ -1,0 +1,51 @@
+{
+  "code": 0,
+  "message": "ok",
+  "data": {
+    "report_id": "00000000-0000-4000-8000-000000000004",
+    "member_id": "00000000-0000-4000-8000-000000000002",
+    "title": "张家合成体检报告",
+    "status": "need_confirmation",
+    "report_date": "2026-11-20",
+    "created_at": "2026-11-26T08:00:00+08:00",
+    "fields": [
+      {
+        "field_id": "00000000-0000-4000-8000-000000000016",
+        "name": "空腹血糖",
+        "value": 6.2,
+        "unit": "mmolL",
+        "confidence": 0.72,
+        "source_position": {
+          "page": 1,
+          "x_min": 0.062,
+          "y_min": 0.51,
+          "x_max": 0.47,
+          "y_max": 0.58
+        },
+        "reference_range": "3.9-6.1",
+        "raw_name": "FPG",
+        "report_date": "2026-11-20",
+        "page": 1,
+        "bbox": [
+          0.062,
+          0.51,
+          0.47,
+          0.58
+        ],
+        "flag": "unknown",
+        "needs_review": true,
+        "review_reasons": [
+          "low_confidence",
+          "unit_mismatch"
+        ]
+      }
+    ],
+    "failure": null,
+    "task_id": "00000000-0000-4000-8000-000000000013",
+    "page_count": 1,
+    "confirmed": false,
+    "progress": 50
+  },
+  "request_id": "00000000-0000-4000-8000-000000000017",
+  "_mock": true
+}

@@ -1,0 +1,19 @@
+version: medication-v1
+interaction_pairs:
+  - ingredients: [辛伐他汀, 克拉霉素]
+    level: blocked
+    source: zocor
+    section: '4, 7.1'
+    excerpt: 说明书将与强 CYP3A4 抑制剂合用列为禁忌，并在示例中列出克拉霉素。
+  - ingredients: [辛伐他汀, 氨氯地平]
+    level: consult
+    source: zocor
+    section: '2, 7.1'
+    excerpt: 说明书列出与氨氯地平的相互作用，需专业人员按既有医嘱核对。
+populations:
+  over_65: 高龄
+  under_18: 未成年
+  pregnant: 妊娠
+  breastfeeding: 哺乳
+  renal_impairment: 肾功能问题（已登记）
+  hepatic_impairment: 肝功能问题（已登记）

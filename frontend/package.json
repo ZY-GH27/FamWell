@@ -1,0 +1,70 @@
+{
+  "name": "famwell-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "dev:mock": "cross-env VITE_USE_MOCK=true VITE_API_BASE_URL=http://localhost:8000 vite --host 0.0.0.0",
+    "gen:api": "openapi-typescript ../docs/api/openapi.yaml -o src/types/api.d.ts",
+    "typegen": "pnpm gen:api",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "format": "prettier --write src tests e2e *.ts *.json *.html",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test && pnpm e2e:emergency",
+    "e2e:emergency": "playwright test --config playwright.emergency.config.ts",
+    "e2e:integration": "playwright test --config playwright.integration.config.ts",
+    "e2e:a11y": "playwright test e2e/accessibility.spec.ts",
+    "e2e:responsive": "playwright test e2e/responsive.spec.ts",
+    "e2e:browser": "playwright test --config playwright.crossbrowser.config.ts",
+    "e2e:production": "playwright test --config playwright.production.config.ts",
+    "test:e2e": "pnpm e2e",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^5.6.1",
+    "@tanstack/react-query": "^5.62.0",
+    "antd": "^5.22.5",
+    "axios": "^1.7.9",
+    "dayjs": "^1.11.13",
+    "echarts": "^5.6.0",
+    "echarts-for-react": "^3.0.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^9.13.0",
+    "@playwright/test": "^1.49.1",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@testing-library/user-event": "^14.5.2",
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "cross-env": "^10.1.0",
+    "eslint": "^9.13.0",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "eslint-plugin-react-refresh": "^0.4.14",
+    "globals": "^15.11.0",
+    "jsdom": "^25.0.1",
+    "msw": "^2.7.0",
+    "openapi-typescript": "^7.4.4",
+    "prettier": "^3.4.2",
+    "typescript": "~5.6.2",
+    "typescript-eslint": "^8.11.0",
+    "vite": "^5.4.10",
+    "vitest": "^2.1.8"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
+  }
+}

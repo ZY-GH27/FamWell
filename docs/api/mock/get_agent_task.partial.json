@@ -1,0 +1,42 @@
+{
+  "code": 0,
+  "message": "ok",
+  "request_id": "00000000-0000-4000-8000-000000000017",
+  "data": {
+    "task_id": "00000000-0000-4000-8000-000000000013",
+    "member_id": "00000000-0000-4000-8000-000000000002",
+    "session_id": "00000000-0000-4000-8000-000000000018",
+    "workflow": "report_to_followup",
+    "status": "completed",
+    "completion": "partial",
+    "progress": 100,
+    "trace_id": "00000000-0000-4000-8000-000000000014",
+    "created_at": "2026-11-26T08:00:00+08:00",
+    "failure": null,
+    "subtasks": [
+      {
+        "name": "report_agent",
+        "status": "completed",
+        "error_code": null
+      },
+      {
+        "name": "chronic_agent",
+        "status": "failed",
+        "error_code": 70002
+      }
+    ],
+    "result": {
+      "summary": "体检解读已完成。",
+      "findings": [],
+      "actions": [],
+      "evidence": [],
+      "uncertainties": [
+        "另有子任务未完成。"
+      ],
+      "risk_level": "attention",
+      "need_human_review": true,
+      "trace_id": "00000000-0000-4000-8000-000000000014"
+    }
+  },
+  "_mock": true
+}

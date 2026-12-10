@@ -1,0 +1,17 @@
+{
+  "code": 0,
+  "message": "ok",
+  "request_id": "00000000-0000-4000-8000-000000000017",
+  "data": {
+    "plan_id": "00000000-0000-4000-8000-000000000051",
+    "metric_type": "weight",
+    "frequency": "daily",
+    "measurement_condition": null,
+    "next_due_at": "2026-11-29T08:00:00+08:00",
+    "id": "00000000-0000-4000-8000-000000000052",
+    "member_id": "00000000-0000-4000-8000-000000000002",
+    "status": "active",
+    "created_at": "2026-11-29T08:00:00+08:00"
+  },
+  "_mock": true
+}

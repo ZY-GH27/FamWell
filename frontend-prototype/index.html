@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="康护家 FE-00 合成低保真原型，仅用于信息架构、流程与布局验收。"
+    />
+    <title>康护家｜FE-00 合成低保真原型</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#prototype-main">跳到主要内容</a>
+    <div class="prototype-banner" role="note">
+      <strong>合成原型 · 示例数据</strong>
+      <span>仅验证布局与跳转，不是真实后端、OCR、规则或 Agent 返回</span>
+    </div>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="桌面主导航">
+        <a class="brand" href="#/" aria-label="康护家原型首页">
+          <span class="brand-mark" aria-hidden="true">康</span>
+          <span><strong>康护家</strong><small>家庭全周期健康管理</small></span>
+        </a>
+        <div class="scope-card">
+          <span class="eyebrow">当前范围 · 合成演示数据</span>
+          <strong>张家 / 张建国（父亲）</strong>
+          <span>授权范围：报告、监测、协助任务</span>
+        </div>
+        <nav id="desktop-nav" class="nav-groups"></nav>
+      </aside>
+      <div class="workspace">
+        <header class="topbar">
+          <details class="mobile-nav">
+            <summary>全部页面</summary>
+            <nav id="mobile-nav-links" aria-label="移动端主导航"></nav>
+          </details>
+          <div class="topbar-context">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>低保真设计交接</span>
+          </div>
+          <button
+            id="elder-toggle"
+            class="button button-secondary"
+            type="button"
+            aria-pressed="false"
+            data-action="elder"
+          >老人模式：关</button>
+        </header>
+        <main id="prototype-main" class="main-content" tabindex="-1"></main>
+        <footer class="disclaimer">
+          本系统为健康管理辅助工具，不能替代医生诊断和治疗。
+        </footer>
+      </div>
+    </div>
+
+    <dialog
+      id="emergency-dialog"
+      class="emergency-dialog"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="emergency-title"
+      aria-describedby="emergency-description"
+    >
+      <div class="emergency-content">
+        <span class="emergency-code" aria-hidden="true">120</span>
+        <p class="risk-label risk-emergency">emergency · 紧急</p>
+        <h1 id="emergency-title">紧急：请立即拨打 120 或前往急诊</h1>
+        <p id="emergency-description" class="emergency-description">
+          检测到可能的紧急信号，请立即拨打 120 或前往急诊。
+        </p>
+        <p class="prototype-note">合成原型：此处仅验证紧急中断布局；未运行规则、未调用模型、不会自动拨号。</p>
+        <div class="action-row emergency-actions">
+          <a class="button button-emergency" href="tel:120">拨打 120</a>
+          <button class="button button-on-emergency" type="button" data-close-emergency>关闭并返回异常记录</button>
+        </div>
+        <p><small>本系统为健康管理辅助工具，不能替代医生诊断和治疗。</small></p>
+      </div>
+    </dialog>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

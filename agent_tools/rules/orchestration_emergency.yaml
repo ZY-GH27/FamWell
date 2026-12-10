@@ -1,0 +1,6 @@
+version: '2026-11-30.stage06.1'
+source: 项目发起人指定的保守安全触发需求，数值与阶段 5 规则共用，关键词不是已核实的临床指南。
+numeric_rule: agent_tools/rules/metric_rules.yaml
+chest_pain: [胸痛, 胸口疼, 胸口痛]
+sweating: [大汗, 冷汗, 汗流不止]
+consciousness: [意识改变, 意识不清, 神志不清, 昏迷, 叫不醒, 晕厥]

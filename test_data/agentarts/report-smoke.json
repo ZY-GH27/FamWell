@@ -1,0 +1,38 @@
+{
+  "trace_id": "00000000-0000-4000-8000-000000000003",
+  "risk_level": "attention",
+  "need_human_review": true,
+  "age_band": "40_64",
+  "indicators": [
+    {
+      "indicator": "alt",
+      "value": 55,
+      "unit": "U/L",
+      "flag": "high",
+      "source_id": "5f4ddd44-29f7-56eb-938f-a4a410c924cf"
+    }
+  ],
+  "trends": [
+    {
+      "indicator": "alt",
+      "yoy_change": null,
+      "yoy_percent": null,
+      "consecutive_out_of_range": 1
+    }
+  ],
+  "evidence": [
+    {
+      "title": "WS/T 404.1—2012 临床常用生化检验项目参考区间 第1部分",
+      "section": "ALT 与 AST",
+      "excerpt": "丙氨酸氨基转移酶和天门冬氨酸氨基转移酶是不同的常见酶学项目。",
+      "url": "https://www.nhc.gov.cn/zwgkzt/pyzgl1/201303/906048b809e04849b0f14daeea92ff2c.shtml",
+      "source_id": "5f4ddd44-29f7-56eb-938f-a4a410c924cf"
+    }
+  ],
+  "allowed": {
+    "summary": ["已整理人工确认的体检指标与原报告参考范围。"],
+    "findings": ["丙氨酸氨基转移酶：该指标高于参考范围。"],
+    "actions": ["保留本次体检报告，复查时供医务人员参考。", "建议向医生咨询指标变化和复查安排。"],
+    "uncertainties": ["部分指标缺少可比的同期历史记录。"]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "trace_id": "0c38bbaa-9498-43d1-adb3-136f362eb0e6",
+  "risk_level": "info",
+  "need_human_review": false,
+  "evidence": [
+    {
+      "source_id": "32908f84-7943-59ee-828c-b5f215200b53",
+      "title": "康护家监测安全规则 v1.0.0",
+      "section": "阶段 5 数据质量与分级",
+      "excerpt": "建议与急症提示是项目规则，不替代医生诊断、开药或治疗决策。",
+      "url": null
+    },
+    {
+      "source_id": "54cdbdea-e1a5-541a-ab05-878052b64d29",
+      "title": "成人高血压食养指南（2023年版）",
+      "section": "高血压流行情况与特点",
+      "excerpt": "仅用作一般成人血压指标的背景参考。本产品告警不是诊断或治疗目标。",
+      "url": "https://www.nhc.gov.cn/sps/c100088/202301/f01895a06c5349ef999f25da833c166d.shtml"
+    },
+    {
+      "source_id": "a6cea95d-a34c-5e2e-9fe0-0ec14f1c207f",
+      "title": "中国糖尿病防治指南（2024版）",
+      "section": "糖尿病的诊断与分型；低血糖",
+      "excerpt": "指南区分测量条件与临床适用范围；本项目简化提醒不等同于诊断或治疗目标。",
+      "url": "https://doi.org/10.3760/cma.j.cn115791-20241203-00705"
+    }
+  ],
+  "allowed": {
+    "summary": [
+      "已按项目规则整理监测记录，不能替代医生判断。"
+    ],
+    "findings": [
+      "该记录未触发项目监测提醒。"
+    ],
+    "actions": [
+      "继续监测"
+    ],
+    "uncertainties": [
+      "测量条件及医生给出的目标需另行核对。"
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+# Node and build artifacts
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.vite/
+playwright-report/
+test-results/
+# Secrets: examples must contain placeholders only
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+secrets/
+# Private runtime data and logs
+uploads/
+private_data/
+storage/
+backups/
+*.log
+*.sqlite*
+# Editors / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Internal deployment and validation evidence (not part of the public repository)
+/agentarts/screenshots/
+/agentarts/PLATFORM_NOTES.md
+/docs/acceptance/evidence/
+/docs/handoff/screenshots/
+/docs/handoff/*-evidence/
+/docs/BLOCKERS.md
+# Do not import any of these files or old Git history from the internal checkout.

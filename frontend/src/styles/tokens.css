@@ -1,0 +1,49 @@
+:root {
+  /* Primitive palette */
+  --fw-teal-50: #edf8f6;
+  --fw-teal-100: #d8efeb;
+  --fw-teal-600: #138177;
+  --fw-teal-700: #0f766e;
+  --fw-teal-800: #0b5f59;
+  --fw-ink-900: #18302e;
+  --fw-ink-700: #3f5754;
+  --fw-ink-600: #526966;
+  --fw-slate-50: #f4f7f7;
+  --fw-slate-100: #eaf0ef;
+  --fw-slate-200: #dce7e5;
+  --fw-paper: #fcfefd;
+  --fw-info: #526c7e;
+  --fw-info-bg: #edf2f6;
+  --fw-attention: #855200;
+  --fw-attention-bg: #fff5d9;
+  --fw-urgent: #a3470d;
+  --fw-urgent-bg: #fff0e4;
+  --fw-emergency: #b42318;
+  --fw-emergency-bg: #fff0ee;
+  --fw-focus: #0e7490;
+
+  /* Semantic tokens */
+  --fw-color-primary: var(--fw-teal-700);
+  --fw-color-primary-hover: var(--fw-teal-800);
+  --fw-color-bg: var(--fw-slate-50);
+  --fw-color-surface: var(--fw-paper);
+  --fw-color-text: var(--fw-ink-900);
+  --fw-color-text-secondary: var(--fw-ink-600);
+  --fw-color-border: var(--fw-slate-200);
+
+  /* Component tokens */
+  --fw-radius-sm: 8px;
+  --fw-radius-md: 12px;
+  --fw-radius-lg: 18px;
+  --fw-shadow-soft: 0 8px 30px rgb(24 48 46 / 6%);
+  --fw-space-1: 4px;
+  --fw-space-2: 8px;
+  --fw-space-3: 12px;
+  --fw-space-4: 16px;
+  --fw-space-5: 20px;
+  --fw-space-6: 24px;
+  --fw-space-8: 32px;
+  --fw-space-10: 40px;
+  --fw-font-sans:
+    'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif;
+}

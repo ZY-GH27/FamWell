@@ -1,0 +1,25 @@
+{
+  "code": 0,
+  "message": "ok",
+  "request_id": "00000000-0000-4000-8000-000000000017",
+  "data": {
+    "condition_name": "合成慢病计划",
+    "doctor_goal": [
+      {
+        "metric_type": "weight",
+        "target_value": 68,
+        "unit": "kg",
+        "source": "doctor_instruction"
+      }
+    ],
+    "start_date": "2026-11-29",
+    "review_date": "2026-12-03",
+    "id": "00000000-0000-4000-8000-000000000051",
+    "member_id": "00000000-0000-4000-8000-000000000002",
+    "status": "active",
+    "created_by": "00000000-0000-4000-8000-000000000101",
+    "created_at": "2026-11-29T08:00:00+08:00",
+    "updated_at": "2026-11-29T08:00:00+08:00"
+  },
+  "_mock": true
+}

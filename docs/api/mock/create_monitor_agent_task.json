@@ -1,0 +1,21 @@
+{
+  "code": 0,
+  "message": "ok",
+  "request_id": "00000000-0000-4000-8000-000000000017",
+  "data": {
+    "summary": "已整理监测记录。",
+    "findings": [
+      "单次异常"
+    ],
+    "evidence": [],
+    "actions": [
+      "继续监测"
+    ],
+    "risk_level": "attention",
+    "uncertainties": [],
+    "need_human_review": false,
+    "trace_id": "00000000-0000-4000-8000-000000000053",
+    "agent_skipped": false
+  },
+  "_mock": true
+}

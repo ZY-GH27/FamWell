@@ -1,0 +1,22 @@
+{
+  "code": 0,
+  "message": "ok",
+  "data": {
+    "scenario": "single_high",
+    "source": "simulated_device",
+    "simulated_device": true,
+    "measurements": [
+      {
+        "type": "blood_pressure_systolic",
+        "metric_name": "收缩压",
+        "value": 151,
+        "unit": "mmHg",
+        "source": "simulated_device",
+        "measured_at": "2026-11-29T08:00:00+08:00",
+        "measurement_condition": {}
+      }
+    ]
+  },
+  "request_id": "00000000-0000-4000-8000-000000000017",
+  "_mock": true
+}

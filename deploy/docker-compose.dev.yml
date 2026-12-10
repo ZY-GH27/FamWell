@@ -1,0 +1,176 @@
+name: famwell-dev
+x-backend-build: &backend-build
+  context: ..
+  dockerfile: deploy/backend.Dockerfile
+  target: development
+  args:
+    PYTHON_IMAGE: ${PYTHON_IMAGE:-python:3.11-slim}
+x-backend-env: &backend-env
+  DATABASE_HOST: postgres
+  DATABASE_NAME: famwell
+  DATABASE_USER: famwell
+  DATABASE_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in deploy/.env}
+  REDIS_URL: redis://redis:6379/0
+  OBJECT_STORAGE_ENDPOINT: http://minio:9000
+  OBJECT_STORAGE_BUCKET: ${OBJECT_STORAGE_BUCKET:-famwell-private}
+  OBJECT_STORAGE_ACCESS_KEY: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER in deploy/.env}
+  OBJECT_STORAGE_SECRET_KEY: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in deploy/.env}
+services:
+  postgres:
+    image: ${POSTGRES_IMAGE:-postgres:16}
+    command: [postgres, -c, timezone=UTC]
+    environment:
+      POSTGRES_DB: famwell
+      POSTGRES_USER: famwell
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in deploy/.env}
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, famwell, -d, famwell]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: ${REDIS_IMAGE:-redis:7}
+    ports: ["127.0.0.1:6379:6379"]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  minio:
+    build:
+      context: ..
+      dockerfile: deploy/minio.Dockerfile
+      args:
+        PYTHON_IMAGE: ${PYTHON_IMAGE:-python:3.11-slim}
+    command: [server, /data, --console-address, ':9001']
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER in deploy/.env}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in deploy/.env}
+    ports: ["127.0.0.1:9000:9000", "127.0.0.1:9001:9001"]
+    volumes: ["minio_data:/data"]
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:9000/minio/health/ready', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  minio-init:
+    image: famwell-dev-backend:stage5
+    build: *backend-build
+    environment: *backend-env
+    command: [python, -m, app.core.init_bucket]
+    depends_on:
+      minio:
+        condition: service_healthy
+  migrate:
+    image: famwell-dev-backend:stage5
+    build: *backend-build
+    environment: *backend-env
+    command: [python, -m, alembic, upgrade, head]
+    depends_on:
+      postgres:
+        condition: service_healthy
+  backend:
+    image: famwell-dev-backend:stage5
+    build: *backend-build
+    environment:
+      MEDICATION_AGENT_MODE: ${MEDICATION_AGENT_MODE:-local}
+      MEDICATION_AGENT_RUNTIME_NAME: ${MEDICATION_AGENT_RUNTIME_NAME:-}
+      MEDICATION_AGENT_API_KEY: ${MEDICATION_AGENT_API_KEY:-}
+      MONITOR_AGENT_MODE: ${MONITOR_AGENT_MODE:-local}
+      MONITOR_AGENT_TIMEOUT_SECONDS: ${MONITOR_AGENT_TIMEOUT_SECONDS:-58}
+      MONITOR_AGENT_RUNTIME_NAME: ${MONITOR_AGENT_RUNTIME_NAME:-}
+      MONITOR_AGENT_API_KEY: ${MONITOR_AGENT_API_KEY:-}
+      AGENTARTS_BASE_URL: ${AGENTARTS_BASE_URL:-}
+      AGENTARTS_API_KEY: ${AGENTARTS_API_KEY:-}
+      ORCHESTRATION_TOOLS_TOKEN: ${ORCHESTRATION_TOOLS_TOKEN:-}
+      ORCHESTRATION_CONTEXT_SECRET: ${ORCHESTRATION_CONTEXT_SECRET:-}
+      <<: *backend-env
+      APP_ENV: development
+      APP_HOST: 0.0.0.0
+      SERVE_MOCKS: '${SERVE_MOCKS:-false}'
+      JWT_SECRET: '${JWT_SECRET:-}'
+      DEMO_ENABLED: '${DEMO_ENABLED:-false}'
+      DEMO_PASSWORD: '${DEMO_PASSWORD:-}'
+      CORS_ORIGINS: '${CORS_ORIGINS:-["http://localhost:7100","http://127.0.0.1:7100","http://localhost:5173","http://127.0.0.1:5173"]}'
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      minio-init:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/v1/health/ready', timeout=10).close()"]
+      interval: 10s
+      timeout: 11s
+      retries: 8
+  report-worker:
+    image: famwell-dev-backend:stage5
+    build: *backend-build
+    environment:
+      <<: *backend-env
+      AGENT_TOOLS_URL: http://agent_tools:8100
+      AGENT_TOOLS_TOKEN: ${AGENT_TOOLS_TOKEN:-}
+      AGENTARTS_MODE: ${AGENTARTS_MODE:-disabled}
+      AGENTARTS_BASE_URL: ${AGENTARTS_BASE_URL:-}
+      AGENTARTS_API_KEY: ${AGENTARTS_API_KEY:-}
+      AGENTARTS_RUNTIME_NAME: ${AGENTARTS_RUNTIME_NAME:-}
+      ORCHESTRATION_PLATFORM_TOOLS: ${ORCHESTRATION_PLATFORM_TOOLS:-false}
+      ORCHESTRATION_MODE: ${ORCHESTRATION_MODE:-local}
+      ORCHESTRATION_TIMEOUT_SECONDS: ${ORCHESTRATION_TIMEOUT_SECONDS:-60}
+      MEDICATION_AGENT_RUNTIME_NAME: ${MEDICATION_AGENT_RUNTIME_NAME:-}
+      MEDICATION_AGENT_API_KEY: ${MEDICATION_AGENT_API_KEY:-}
+      MONITOR_AGENT_RUNTIME_NAME: ${MONITOR_AGENT_RUNTIME_NAME:-}
+      MONITOR_AGENT_API_KEY: ${MONITOR_AGENT_API_KEY:-}
+      CHRONIC_AGENT_RUNTIME_NAME: ${CHRONIC_AGENT_RUNTIME_NAME:-}
+      CHRONIC_AGENT_API_KEY: ${CHRONIC_AGENT_API_KEY:-}
+      ORCHESTRATION_CONTEXT_SECRET: ${ORCHESTRATION_CONTEXT_SECRET:-}
+    command: [celery, -A, app.reports.worker:celery, worker, --concurrency=2, --loglevel=WARNING]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      agent_tools:
+        condition: service_healthy
+  report-beat:
+    image: famwell-dev-backend:stage5
+    build: *backend-build
+    environment: *backend-env
+    command: [celery, -A, app.reports.worker:celery, beat, --schedule=/tmp/report-beat, --loglevel=WARNING]
+    depends_on:
+      redis:
+        condition: service_healthy
+  agent_tools:
+    build:
+      context: ..
+      dockerfile: deploy/agent-tools.Dockerfile
+      args:
+        PYTHON_IMAGE: ${PYTHON_IMAGE:-python:3.11-slim}
+        INSTALL_PADDLE: ${INSTALL_PADDLE:-false}
+    environment:
+      ORCHESTRATION_TOOLS_TOKEN: ${ORCHESTRATION_TOOLS_TOKEN:-}
+      ORCHESTRATION_BACKEND_URL: http://backend:8000
+      PADDLE_PDX_CACHE_HOME: /tmp/paddlex
+      AGENT_TOOLS_TOKEN: ${AGENT_TOOLS_TOKEN:-}
+      AGENT_TOOLS_MCP_ALLOWED_HOSTS: ${AGENT_TOOLS_MCP_ALLOWED_HOSTS:-}
+      OCR_PROVIDER: ${OCR_PROVIDER:-disabled}
+      HUAWEI_OCR_URL: ${HUAWEI_OCR_URL:-}
+      HUAWEI_OCR_PROJECT_ID: ${HUAWEI_OCR_PROJECT_ID:-}
+      HUAWEI_OCR_AK: ${HUAWEI_OCR_AK:-}
+      HUAWEI_OCR_SK: ${HUAWEI_OCR_SK:-}
+      PADDLE_OCR_DET_DIR: ${PADDLE_OCR_DET_DIR:-}
+      PADDLE_OCR_REC_DIR: ${PADDLE_OCR_REC_DIR:-}
+      PADDLE_PDX_MODEL_SOURCE: ${PADDLE_PDX_MODEL_SOURCE:-bos}
+    ports: ["127.0.0.1:8100:8100"]
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8100/health', timeout=2).close()"]
+      interval: 10s
+      timeout: 3s
+      retries: 8
+volumes:
+  postgres_data:
+  minio_data:

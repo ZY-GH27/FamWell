@@ -1,0 +1,24 @@
+{
+  "code": 0,
+  "message": "ok",
+  "data": {
+    "member_id": "00000000-0000-4000-8000-000000000002",
+    "exported_at": "2026-11-27T00:00:00Z",
+    "profile": {
+      "member_id": "00000000-0000-4000-8000-000000000002",
+      "birth_date": "1964-03-12",
+      "allergies": [],
+      "chronic_conditions": [
+        "高血压"
+      ],
+      "created_at": "2026-11-27T00:00:00Z",
+      "updated_at": "2026-11-27T00:00:00Z"
+    },
+    "reports": [],
+    "medications": [],
+    "metrics": [],
+    "follow_ups": []
+  },
+  "request_id": "00000000-0000-4000-8000-000000000017",
+  "_mock": true
+}

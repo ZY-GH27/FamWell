@@ -1,0 +1,111 @@
+{
+  "single_column.png": {
+    "report_date": "2024-11-20",
+    "page_count": 1,
+    "report_items": [
+      {
+        "raw_name": "ALT",
+        "value": 55,
+        "unit": "U/L",
+        "reference_range": "7-40",
+        "page": 1
+      },
+      {
+        "raw_name": "FPG",
+        "value": 5.3,
+        "unit": "mmol/L",
+        "reference_range": "3.9-6.1",
+        "page": 1
+      }
+    ]
+  },
+  "two_column.pdf": {
+    "report_date": "2025-11-20",
+    "page_count": 2,
+    "report_items": [
+      {
+        "raw_name": "ALT",
+        "value": 60,
+        "unit": "U/L",
+        "reference_range": "7-40",
+        "page": 1
+      },
+      {
+        "raw_name": "HDL-C",
+        "value": 1.5,
+        "unit": "mmol/L",
+        "reference_range": "1.0-2.0",
+        "page": 1
+      },
+      {
+        "raw_name": "CREA",
+        "value": 80,
+        "unit": "umol/L",
+        "reference_range": "45-100",
+        "page": 1
+      },
+      {
+        "raw_name": "UA",
+        "value": 320,
+        "unit": "umol/L",
+        "reference_range": "150-420",
+        "page": 1
+      },
+      {
+        "raw_name": "WBC",
+        "value": 6.5,
+        "unit": "10^9/L",
+        "reference_range": "4.0-10.0",
+        "page": 2
+      },
+      {
+        "raw_name": "HGB",
+        "value": 130,
+        "unit": "g/L",
+        "reference_range": "110-155",
+        "page": 2
+      },
+      {
+        "raw_name": "TG",
+        "value": 1.8,
+        "unit": "mmol/L",
+        "reference_range": "0.4-1.7",
+        "page": 2
+      },
+      {
+        "raw_name": "LDL-C",
+        "value": 3.1,
+        "unit": "mmol/L",
+        "reference_range": "0.0-3.4",
+        "page": 2
+      }
+    ]
+  },
+  "phone_photo.jpg": {
+    "report_date": "2026-11-20",
+    "page_count": 1,
+    "report_items": [
+      {
+        "raw_name": "ALT",
+        "value": 65,
+        "unit": "U/L",
+        "reference_range": "7-40",
+        "page": 1
+      },
+      {
+        "raw_name": "HbA1c",
+        "value": 5.4,
+        "unit": "%",
+        "reference_range": "4.0-6.0",
+        "page": 1
+      },
+      {
+        "raw_name": "FPG",
+        "value": 6.2,
+        "unit": "mmol/L",
+        "reference_range": "3.9-6.1",
+        "page": 1
+      }
+    ]
+  }
+}

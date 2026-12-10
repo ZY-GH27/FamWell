@@ -1,0 +1,26 @@
+{
+  "code": 0,
+  "message": "ok",
+  "data": {
+    "items": [
+      {
+        "metric_id": "00000000-0000-4000-8000-000000000009",
+        "family_id": "00000000-0000-4000-8000-000000000001",
+        "member_id": "00000000-0000-4000-8000-000000000002",
+        "metric_name": "静息心率",
+        "type": "heart_rate",
+        "value": 72,
+        "unit": "次/分钟",
+        "measured_at": "2026-11-26T08:00:00+08:00",
+        "source": "manual",
+        "risk_level": "info",
+        "need_human_review": false
+      }
+    ],
+    "page": 1,
+    "page_size": 20,
+    "total": 1
+  },
+  "request_id": "00000000-0000-4000-8000-000000000017",
+  "_mock": true
+}

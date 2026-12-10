@@ -1,0 +1,35 @@
+{
+  "code": 0,
+  "message": "ok",
+  "data": {
+    "items": [
+      {
+        "indicator": "alt",
+        "name": "丙氨酸氨基转移酶",
+        "yoy_change": 5,
+        "yoy_percent": 9.090909,
+        "consecutive_out_of_range": 2,
+        "points": [
+          {
+            "report_date": "2024-11-20",
+            "value": 55,
+            "unit": "U/L",
+            "flag": "high",
+            "reference_range": "7-40",
+            "reference_unit": "U/L"
+          },
+          {
+            "report_date": "2025-11-20",
+            "value": 60,
+            "unit": "U/L",
+            "flag": "high",
+            "reference_range": "7-40",
+            "reference_unit": "U/L"
+          }
+        ]
+      }
+    ]
+  },
+  "request_id": "00000000-0000-4000-8000-000000000017",
+  "_mock": true
+}

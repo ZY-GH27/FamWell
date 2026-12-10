@@ -1,0 +1,15 @@
+{
+  "code": 50001,
+  "message": "监测单位或数据不符合要求",
+  "details": {
+    "accepted": false,
+    "issues": [
+      {
+        "code": "glucose_mg_dl_suspected",
+        "message": "疑似 mg/dL，请核对单位，系统不自动换算。"
+      }
+    ]
+  },
+  "request_id": "00000000-0000-4000-8000-000000000017",
+  "_mock": true
+}

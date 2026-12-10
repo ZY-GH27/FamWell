@@ -1,0 +1,35 @@
+version: medication-v1
+verified_on: '2026-11-29'
+sources:
+  norvasc:
+    title: NORVASC US prescribing information (Viatris)
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7367289c-b0b0-466a-83e2-558e2985c29f
+    published_on: '2025-12-10'
+  zocor:
+    title: ZOCOR US prescribing information (Organon)
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f55d5de-5a4f-4a39-8c84-c53976dd6af9
+    published_on: '2025-04-03'
+  glucophage:
+    title: GLUCOPHAGE US prescribing information (FDA archive)
+    url: https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/020357s037s039,021202s021s023lbl.pdf
+    published_on: '2017'
+    population_section: PRECAUTIONS
+  clarithromycin:
+    title: Clarithromycin tablets US prescribing information (PD-Rx)
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1cb8a78a-0f07-49e8-a23e-a77628006209
+    published_on: '2026-11-16'
+ingredients:
+  氨氯地平: [amlodipine, amlodipine besylate, 苯磺酸氨氯地平]
+  辛伐他汀: [simvastatin]
+  二甲双胍: [metformin, metformin hydrochloride, 盐酸二甲双胍]
+  克拉霉素: [clarithromycin]
+# Synthetic entry identifiers. Only presentations listed in the referenced US labels are sampled.
+products:
+  - {code: 2101, generic_name: 氨氯地平, brand_name: NORVASC, strength: 2.5 mg, dosage_form: 片剂, ingredients: [氨氯地平], aliases: [络活喜], source: norvasc, section: '3'}
+  - {code: 2102, generic_name: 氨氯地平, brand_name: NORVASC, strength: 5 mg, dosage_form: 片剂, ingredients: [氨氯地平], aliases: [络活喜], source: norvasc, section: '3'}
+  - {code: 2103, generic_name: 氨氯地平, brand_name: NORVASC, strength: 10 mg, dosage_form: 片剂, ingredients: [氨氯地平], aliases: [络活喜], source: norvasc, section: '3'}
+  - {code: 2111, generic_name: 辛伐他汀, brand_name: ZOCOR, strength: 10 mg, dosage_form: 薄膜衣片, ingredients: [辛伐他汀], aliases: [舒降之], source: zocor, section: '3'}
+  - {code: 2112, generic_name: 辛伐他汀, brand_name: ZOCOR, strength: 20 mg, dosage_form: 薄膜衣片, ingredients: [辛伐他汀], aliases: [舒降之], source: zocor, section: '3'}
+  - {code: 2121, generic_name: 盐酸二甲双胍, brand_name: GLUCOPHAGE, strength: 500 mg, dosage_form: 片剂, ingredients: [二甲双胍], aliases: [格华止], source: glucophage, section: DESCRIPTION}
+  - {code: 2122, generic_name: 盐酸二甲双胍, brand_name: GLUCOPHAGE, strength: 850 mg, dosage_form: 片剂, ingredients: [二甲双胍], aliases: [格华止], source: glucophage, section: DESCRIPTION}
+  - {code: 2131, generic_name: 克拉霉素, brand_name: Clarithromycin tablets (PD-Rx), strength: 500 mg, dosage_form: 薄膜衣片, ingredients: [克拉霉素], aliases: [], source: clarithromycin, section: '3'}

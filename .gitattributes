@@ -1,0 +1,3 @@
+* text=auto eol=lf
+scripts/*.sh text eol=lf
+test_data/reports/*.pdf binary

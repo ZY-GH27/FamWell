@@ -1,0 +1,54 @@
+version: 1.0.0
+purpose: "阶段5项目安全触发与数据质量规则，不是诊断标准，不替代医生判断。"
+sources:
+  hypertension:
+    title: 成人高血压食养指南（2023年版）
+    section: 高血压流行情况与特点
+    excerpt: 仅用作一般成人血压指标的背景参考。本产品告警不是诊断或治疗目标。
+    url: https://www.nhc.gov.cn/sps/c100088/202301/f01895a06c5349ef999f25da833c166d.shtml
+  diabetes:
+    title: 中国糖尿病防治指南（2024版）
+    section: 糖尿病的诊断与分型；低血糖
+    excerpt: 指南区分测量条件与临床适用范围；本项目简化提醒不等同于诊断或治疗目标。
+    url: https://doi.org/10.3760/cma.j.cn115791-20241203-00705
+  project_safety:
+    title: 康护家监测安全规则 v1.0.0
+    section: 阶段 5 数据质量与分级
+    excerpt: 建议与急症提示是项目规则，不替代医生诊断、开药或治疗决策。
+    url: null
+reviewed_on: '2026-11-29'
+reference_note: '《中国高血压防治指南（2024年修订版）》候选 DOI 无法确认，暂不作线上可引用证据。'
+limits: '可接受范围为项目输入防错边界，不是生理极限。单次、7天持续异常、伴症状急症均为项目触发；不用于诊断、治疗或判定安全。'
+quality_ranges:
+  blood_pressure_systolic: {unit: "mmHg", min: 50, max: 300}
+  blood_pressure_diastolic: {unit: "mmHg", min: 30, max: 200}
+  heart_rate: {unit: "次/分", min: 20, max: 250}
+  blood_glucose: {unit: "mmol/L", min: 0.5, max: 40}
+  weight: {unit: "kg", min: 1, max: 400}
+  body_temperature: {unit: "℃", min: 30, max: 45}
+  blood_oxygen: {unit: "%", min: 50, max: 100}
+unit_aliases:
+  mmHg: ["mmHg", "毫米汞柱"]
+  次/分: ["次/分", "次/分钟", "bpm", "次/min"]
+  mmol/L: ["mmol/L", "mmol/l", "mmolL"]
+  kg: ["kg", "千克"]
+  ℃: ["℃", "°C", "C", "摄氏度"]
+  "%": ["%", "百分比"]
+quality_warnings:
+  glucose_mg_dl_suspected: "血糖数值疑似使用 mg/dL，请确认单位后重新录入；系统不自动换算。"
+risk:
+  single_attention:
+    blood_pressure_systolic: {gte: 140}
+    blood_pressure_diastolic: {gte: 90}
+    blood_glucose: {fasting_gte: 7.0, post_meal_gte: 11.1, random_gte: 11.1}
+    heart_rate: {lt: 50, gt: 100}
+    body_temperature: {gte: 38.0}
+    blood_oxygen: {lte: 94}
+  sustained_window_days: 7
+  sustained_min_abnormal: 3
+  emergency:
+    systolic_gte_mmhg: 180
+    glucose_lte_mmol_l: 3.9
+    blood_oxygen_lte_percent: 90
+    symptom_fields: ["chest_pain", "sweating", "altered_consciousness", "dyspnea", "neurologic_change", "symptomatic"]
+follow_up_actions: ["继续监测", "按计划复查", "咨询医生"]

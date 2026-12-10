@@ -1,0 +1,18 @@
+# 1.0.0. Explicit analyte-specific conversion only. Unit strings are case-sensitive.
+indicators:
+  systolic_bp: {name: 收缩压, aliases: [SBP, SYS], unit: mmHg, conversions: {kPa: 7.50061683}, source: bp}
+  diastolic_bp: {name: 舒张压, aliases: [DBP, DIA], unit: mmHg, conversions: {kPa: 7.50061683}, source: bp}
+  total_cholesterol: {name: 总胆固醇, aliases: [TC, CHOL], unit: mmol/L, conversions: {mg/dL: 0.02586}, source: lipids}
+  triglycerides: {name: 甘油三酯, aliases: [TG], unit: mmol/L, conversions: {mg/dL: 0.01129}, source: lipids}
+  ldl_c: {name: 低密度脂蛋白胆固醇, aliases: [LDL-C, LDL], unit: mmol/L, conversions: {mg/dL: 0.02586}, source: lipids}
+  hdl_c: {name: 高密度脂蛋白胆固醇, aliases: [HDL-C, HDL], unit: mmol/L, conversions: {mg/dL: 0.02586}, source: lipids}
+  fasting_glucose: {name: 空腹血糖, aliases: [FPG, FBG], unit: mmol/L, conversions: {mg/dL: 0.05551}, source: glucose}
+  hba1c: {name: 糖化血红蛋白, aliases: [HbA1c], unit: '%', conversions: {}, source: glucose}
+  alt: {name: 丙氨酸氨基转移酶, aliases: [ALT, 谷丙转氨酶], unit: U/L, conversions: {}, source: liver}
+  ast: {name: 天门冬氨酸氨基转移酶, aliases: [AST, 谷草转氨酶], unit: U/L, conversions: {}, source: liver}
+  creatinine: {name: 肌酐, aliases: [CREA, CRE, Scr, 血肌酐], unit: μmol/L, conversions: {mg/dL: 88.4, umol/L: 1}, source: renal}
+  uric_acid: {name: 尿酸, aliases: [UA], unit: μmol/L, conversions: {mg/dL: 59.48, umol/L: 1}, source: uric_acid}
+  wbc: {name: 白细胞计数, aliases: [WBC, 白细胞], unit: '×10^9/L', conversions: {'10^9/L': 1}, source: cbc}
+  rbc: {name: 红细胞计数, aliases: [RBC, 红细胞], unit: '×10^12/L', conversions: {'10^12/L': 1}, source: cbc}
+  hemoglobin: {name: 血红蛋白, aliases: [HGB, Hb], unit: g/L, conversions: {g/dL: 10}, source: cbc}
+  platelets: {name: 血小板计数, aliases: [PLT, 血小板], unit: '×10^9/L', conversions: {'10^9/L': 1}, source: cbc}

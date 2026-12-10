@@ -1,0 +1,11 @@
+services:
+  orchestration-mcp-gateway:
+    image: nginx:1.28-alpine
+    depends_on:
+      agent_tools:
+        condition: service_healthy
+    ports:
+      - '${ORCHESTRATION_MCP_BIND:-127.0.0.1}:${ORCHESTRATION_MCP_PORT:-8443}:8443'
+    volumes:
+      - ./nginx.orchestration-mcp.conf:/etc/nginx/nginx.conf:ro
+      - ${ORCHESTRATION_MCP_TLS_DIR:?Set the MCP TLS certificate directory}:/run/famwell-mcp-tls:ro

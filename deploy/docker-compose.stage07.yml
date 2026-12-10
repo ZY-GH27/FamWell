@@ -1,0 +1,60 @@
+name: famwell-stage07
+
+services:
+  postgres:
+    ports: !reset []
+  redis:
+    ports: !reset []
+  minio:
+    image: famwell-stage07-minio:local
+    ports: !reset []
+  minio-init:
+    image: famwell-stage07-backend:local
+  migrate:
+    image: famwell-stage07-backend:local
+  backend:
+    image: famwell-stage07-backend:local
+    ports: !reset []
+    environment:
+      SERVE_MOCKS: 'false'
+      DEMO_ENABLED: 'true'
+      DEMO_PASSWORD: ${DEMO_PASSWORD:?Set DEMO_PASSWORD in deploy/.env.stage07}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in deploy/.env.stage07}
+  report-worker:
+    image: famwell-stage07-backend:local
+    environment:
+      REPORT_OCR_TIMEOUT_SECONDS: ${REPORT_OCR_TIMEOUT_SECONDS:-150}
+  report-beat:
+    image: famwell-stage07-backend:local
+  agent_tools:
+    image: famwell-stage07-agent-tools:local
+    build:
+      args:
+        INSTALL_PADDLE: ${INSTALL_PADDLE:-true}
+    ports: !reset []
+    environment:
+      OCR_PROVIDER: ${OCR_PROVIDER:-paddle_ocr}
+    volumes:
+      - ${STAGE07_PADDLE_MODEL_SOURCE:-stage07_ocr_models}:/opt/paddle-models:ro
+  web:
+    image: ${NGINX_IMAGE:-nginx:1.28-alpine}
+    ports: ['127.0.0.1:${STAGE07_WEB_PORT:-18707}:80']
+    volumes:
+      - type: bind
+        source: ../frontend/dist
+        target: /usr/share/nginx/html
+        read_only: true
+        bind:
+          create_host_path: false
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1/api/v1/health/ready]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+
+volumes:
+  stage07_ocr_models:

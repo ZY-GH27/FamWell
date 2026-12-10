@@ -1,0 +1,40 @@
+name: famwell-stage06-acceptance
+
+services:
+  postgres:
+    ports: !reset []
+  redis:
+    ports: !reset []
+  minio:
+    image: famwell-stage06-acceptance-minio:local
+    ports: !reset []
+  minio-init:
+    image: famwell-stage06-acceptance-backend:local
+  migrate:
+    image: famwell-stage06-acceptance-backend:local
+  backend:
+    image: famwell-stage06-acceptance-backend:local
+    ports: !override ['127.0.0.1:18080:8000']
+    environment:
+      SERVE_MOCKS: 'false'
+  report-worker:
+    image: famwell-stage06-acceptance-backend:local
+    environment:
+      AGENTARTS_MODE: disabled
+  report-beat:
+    image: famwell-stage06-acceptance-backend:local
+    profiles: [scheduler]
+  agent_tools:
+    image: famwell-stage06-acceptance-agent-tools:local
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports: !reset []
+    environment:
+      OCR_PROVIDER: disabled
+      HUAWEI_OCR_URL: ''
+      HUAWEI_OCR_PROJECT_ID: ''
+      HUAWEI_OCR_AK: ''
+      HUAWEI_OCR_SK: ''
+  orchestration-mcp-gateway:
+    ports: !override ['127.0.0.1:18443:8443']

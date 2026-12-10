@@ -1,0 +1,26 @@
+{
+  "code": 0,
+  "message": "ok",
+  "data": {
+    "summary": "已整理用药安全初筛。",
+    "findings": [],
+    "actions": [],
+    "evidence": [
+      {
+        "source_id": "2a3dd075-0e43-5c59-95a0-3dc5d9a91ab4",
+        "title": "NORVASC US prescribing information",
+        "section": "3",
+        "excerpt": "说明书列出多种规格。",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7367289c-b0b0-466a-83e2-558e2985c29f"
+      }
+    ],
+    "risk_level": "info",
+    "uncertainties": [
+      "初筛仅覆盖已登记药品与规则。"
+    ],
+    "need_human_review": false,
+    "trace_id": "00000000-0000-4000-8000-000000000018"
+  },
+  "request_id": "00000000-0000-4000-8000-000000000017",
+  "_mock": true
+}

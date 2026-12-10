@@ -1,0 +1,19 @@
+{
+  "code": 0,
+  "message": "ok",
+  "request_id": "00000000-0000-4000-8000-000000000017",
+  "data": {
+    "follow_up_id": "00000000-0000-4000-8000-000000000010",
+    "status": "completed",
+    "summary": {
+      "monitored_as_planned": true,
+      "review_scheduled": false,
+      "concerns_for_doctor": [
+        "需要携带哪些资料？"
+      ],
+      "need_human_review": true,
+      "review_note": "医学决策需由医生确认"
+    }
+  },
+  "_mock": true
+}

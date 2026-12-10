@@ -1,0 +1,42 @@
+bp:
+  title: 成人高血压食养指南（2023年版）
+  section: 高血压流行情况与特点
+  excerpt: 血压读数包含收缩压与舒张压，解释时应说明各自测量值与单位。
+  url: https://www.nhc.gov.cn/sps/c100088/202301/f01895a06c5349ef999f25da833c166d.shtml
+  source_id: 1b898e7a-9ff7-5ec3-901d-d504a47fc391
+lipids:
+  title: 成人高脂血症食养指南（2023年版）
+  section: 高脂血症流行情况与特点
+  excerpt: 总胆固醇、甘油三酯、低密度和高密度脂蛋白胆固醇是不同的血脂指标，分别核对原报告参考区间。
+  url: https://www.nhc.gov.cn/sps/c100088/202301/f01895a06c5349ef999f25da833c166d.shtml
+  source_id: b9844f96-0f72-5819-bb5f-8eb5674ca6dd
+glucose:
+  title: 国家基层糖尿病防治管理指南（2022）
+  section: 筛查和诊断
+  excerpt: 空腹血糖反映规定采样条件下的血糖。糖化血红蛋白与一段时间内的血糖暴露有关。
+  url: https://diab.cma.org.cn/cn/ncontent.aspx?oid=3021
+  source_id: 908bbd6f-4daf-5540-83ff-1db7aa4e199a
+liver:
+  title: WS/T 404.1—2012 临床常用生化检验项目参考区间 第1部分
+  section: ALT 与 AST
+  excerpt: 丙氨酸氨基转移酶和天门冬氨酸氨基转移酶是不同的常见酶学项目。
+  url: https://www.nhc.gov.cn/zwgkzt/pyzgl1/201303/906048b809e04849b0f14daeea92ff2c.shtml
+  source_id: 5f4ddd44-29f7-56eb-938f-a4a410c924cf
+renal:
+  title: WS/T 404.5—2015 临床常用生化检验项目参考区间 第5部分
+  section: 血清尿素、肌酐
+  excerpt: 血清肌酐是常用生化检验项目，比较时应使用该次报告所列单位和参考区间。
+  url: https://www.nhc.gov.cn/fzs/c100048/201505/9c3fdd6461464848a9d00997f66b18b3.shtml
+  source_id: 086e04ca-eb29-5d17-b95e-856c40a07d9b
+cbc:
+  title: WS/T 405—2012 血细胞分析参考区间
+  section: 成人静脉血参考区间
+  excerpt: 白细胞计数、红细胞计数、血红蛋白和血小板计数按各自项目解读。
+  url: https://www.nhc.gov.cn/wjw/s9492/201301/d893733b674945afa63bc33f3cc7e60d.shtml
+  source_id: 240c0ed9-6e3c-53bc-84fe-d6024c5e4343
+uric_acid:
+  title: 成人高尿酸血症与痛风食养指南（2024年版）
+  section: 高尿酸血症与痛风流行情况与特点
+  excerpt: 血尿酸是实验室检验项目，单次结果应先结合报告所列参考区间阅读。
+  url: https://www.nhc.gov.cn/wjw/c100378/202402/afd5dda4bd6745fda10aad8d43a16369.shtml
+  source_id: 4e2cf36e-f437-5924-bdf1-b9b2a2538231

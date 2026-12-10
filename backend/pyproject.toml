@@ -1,0 +1,41 @@
+[project]
+name = "famwell-backend"
+version = "0.1.0"
+description = "康护家后端服务"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "fastapi==0.121.3",
+  "uvicorn==0.38.0",
+  "pydantic==2.12.5",
+  "pydantic-settings==2.12.0",
+  "SQLAlchemy==2.0.44",
+  "alembic==1.17.2",
+  "psycopg[binary]==3.2.13",
+  "redis==5.3.1",
+  "celery==5.5.3",
+  "boto3==1.40.76",
+  "httpx==0.28.1",
+  "jsonschema[format]==4.25.1",
+  "python-multipart==0.0.34",
+  "Pillow==13.0.0",
+  "pypdf==7.2.0",
+  "pypdfium2==5.15.2",
+  "reportlab==4.4.10",
+  "PyYAML==6.0.3",
+  "PyJWT==2.15.1",
+  "argon2-cffi==25.1.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest==8.4.2", "openapi-spec-validator==0.7.2"]
+
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", ".."]

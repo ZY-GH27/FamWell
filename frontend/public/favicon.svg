@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="康护家">
+  <rect width="64" height="64" rx="18" fill="#0f766e"/>
+  <path d="M32 47S14 38 14 25.5C14 19.8 18.3 16 23.5 16c3.7 0 6.8 2 8.5 5 1.7-3 4.8-5 8.5-5C45.7 16 50 19.8 50 25.5 50 38 32 47 32 47Z" fill="#f4fbfa"/>
+  <path d="M23 31h6l2.2-5.5L35 36l2.5-5H43" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

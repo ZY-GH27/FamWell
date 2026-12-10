@@ -1,0 +1,5 @@
+version: '1.0.0'
+source: 康护家阶段3任务书第9项，产品提醒规则。三个月是站内日程建议，复查安排以医务人员意见为准。
+minimum_consecutive: 2
+due_in_months: 3
+question: '复查时，{name}的变化需要关注什么？'

@@ -1,0 +1,16 @@
+{
+  "name": "famwell-fe00-prototype",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 7100",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 7100",
+    "test:wireframes": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "vite": "^5.4.10"
+  }
+}
